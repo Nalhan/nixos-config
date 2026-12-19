@@ -32,6 +32,9 @@
     mode = "0644";
   };
 
+  services.gnome.gcr-ssh-agent.enable = false;
+  environment.sessionVariables.SSH_AUTH_SOCK = "$HOME/.1password/agent.sock";
+
   programs = {
     _1password.enable = true;
     _1password-gui = {
