@@ -3,7 +3,7 @@
   programs = {
     eza = {
       enable = true;
-      enableZshIntegration = true;
+      enableFishIntegration = true;
     };
 
     git = {
@@ -25,22 +25,26 @@
       withPython3 = false;
     };
 
-    zsh = {
+    fish = {
       enable = true;
-      enableCompletion = true;
-      autosuggestion.enable = true;
-      syntaxHighlighting.enable = true;
-      oh-my-zsh = {
-        enable = true;
-        plugins = [
-          "git"
-          "1password"
-        ];
-        theme = "robbyrussell";
-      };
+      interactiveShellInit = ''
+        fish_config theme choose catppuccin-mocha --color-theme=dark
+      '';
       shellAliases = {
         ls = "eza -al";
-        rebuild = "sudo nixos-rebuild switch --flake ~/src/nixos-config#$(hostname)";
+        rebuild = "sudo nixos-rebuild switch --flake ~/src/nixos-config#(hostname)";
+      };
+    };
+
+    starship = {
+      enable = true;
+      enableFishIntegration = true;
+      settings = {
+        format = "$username$hostname$directory$git_branch$git_status$nix_shell$line_break$character";
+        directory.style = "bold blue";
+        git_branch.style = "bold magenta";
+        git_status.style = "bold yellow";
+        nix_shell.style = "bold cyan";
       };
     };
   };
@@ -56,7 +60,7 @@
 
   home.packages = with pkgs; [
     nixd
-    nixfmt-rfc-style
+    nixfmt
     nodejs
   ];
 }

@@ -19,7 +19,7 @@
     signal-desktop
     vesktop
     wl-clipboard
-    inputs.zen-browser.packages.${pkgs.system}.generic
+    inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 
   environment.etc."1password/custom_allowed_browsers" = {

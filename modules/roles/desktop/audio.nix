@@ -7,13 +7,16 @@
     jack.enable = true;
 
     extraConfig.pipewire."91-null-audio-sink" = {
-      "context.modules" = [
+      "context.objects" = [
         {
-          name = "libpipewire-module-null-audio-sink";
+          factory = "adapter";
           args = {
-            node.name = "virtual-sink";
-            media.class = "Audio/Sink";
-            audio.position = [ "FL" "FR" ];
+            "factory.name" = "support.null-audio-sink";
+            "priority.session" = 1;
+            "node.name" = "virtual-sink";
+            "node.description" = "Virtual Sink";
+            "media.class" = "Audio/Sink";
+            "audio.position" = [ "FL" "FR" ];
           };
         }
       ];

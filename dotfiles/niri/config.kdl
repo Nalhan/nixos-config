@@ -1,6 +1,25 @@
 // Deliberately kept as native KDL for fast iteration.
 // Run `niri validate --config ~/.config/niri/config.kdl` after changes.
 
+// Breadbox. Match the panels even if the GPU connector order changes.
+output "Dell Inc. DELL U2412M YMYH146P2G9S" {
+    transform "90"
+    scale 1
+    position x=0 y=1200
+}
+
+output "Dell Inc. AW3426DW 1FVNXH4" {
+    mode "3440x1440@279.962"
+    focus-at-startup
+    scale 1
+    position x=1200 y=1440
+}
+
+output "LG Electronics 27GL850 008NTGY1N135" {
+    scale 1
+    position x=1640 y=0
+}
+
 input {
     keyboard {
         xkb {

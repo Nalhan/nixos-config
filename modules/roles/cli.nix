@@ -1,6 +1,6 @@
 { inputs, pkgs, ... }:
 {
-  users.defaultUserShell = pkgs.zsh;
+  users.defaultUserShell = pkgs.fish;
 
   home-manager = {
     useGlobalPkgs = true;
@@ -18,7 +18,7 @@
       enable = true;
       nix-direnv.enable = true;
     };
-    zsh.enable = true;
+    fish.enable = true;
   };
 
   environment.systemPackages = with pkgs; [
@@ -36,5 +36,5 @@
     tree
     unzip
     wget
-  ] ++ [ inputs.home-manager.packages.${pkgs.system}.home-manager ];
+  ] ++ [ inputs.home-manager.packages.${pkgs.stdenv.hostPlatform.system}.home-manager ];
 }

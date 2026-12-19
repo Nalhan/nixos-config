@@ -53,7 +53,7 @@ in
 
   environment.systemPackages = with pkgs; [
     guidedInstaller
-    inputs.disko.packages.${pkgs.system}.disko-install
+    inputs.disko.packages.${pkgs.stdenv.hostPlatform.system}.disko-install
     _1password-cli
     curl
     git

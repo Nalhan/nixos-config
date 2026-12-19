@@ -1,6 +1,6 @@
 { inputs, pkgs }:
 let
-  diskoInstall = inputs.disko.packages.${pkgs.system}.disko-install;
+  diskoInstall = inputs.disko.packages.${pkgs.stdenv.hostPlatform.system}.disko-install;
   provisionAgeIdentity = import ./provision-age-identity.nix { inherit pkgs; };
 in
 pkgs.writeShellApplication {
@@ -22,7 +22,7 @@ pkgs.writeShellApplication {
     sops
     util-linux
     whois
-    inputs.disko.packages.${pkgs.system}.disko-install
+    inputs.disko.packages.${pkgs.stdenv.hostPlatform.system}.disko-install
   ];
   text = ''
     if [[ $EUID -ne 0 ]]; then
@@ -379,7 +379,7 @@ pkgs.writeShellApplication {
       --padding "1 2" \
       --foreground 82 \
       "Installation completed successfully." \
-      "User environment (zsh, dotfiles, profile) was configured during install." \
+      "User environment (fish, dotfiles, profile) was configured during install." \
       "Repo location: ~/src/nixos-config (/etc/nixos -> ~/src/nixos-config)" \
       "System rebuild: sudo nixos-rebuild switch --flake ~/src/nixos-config#$host_configuration" \
       "Home rebuild:   home-manager switch --flake ~/src/nixos-config#$home_configuration"

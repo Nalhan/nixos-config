@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ ... }:
 {
   # Existing hosts keep their mutable password. Enrolled hosts with
   # secrets/users/bread.yaml receive hashedPasswordFile from sops-nix.
@@ -8,7 +8,6 @@
     isNormalUser = true;
     description = "Nathan Park";
     extraGroups = [ "wheel" ];
-    shell = pkgs.zsh;
     openssh.authorizedKeys.keys = [
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPl1FnQ8PwE7rNoXTYS9O0NZGHGOJIf0/N9W6Y9GTXL7"
     ];
